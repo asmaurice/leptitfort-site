@@ -133,12 +133,11 @@
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .contact address { font-style: normal; }
   .carte { grid-column: 1 / -1; }
-  #plan { height: 420px; border-radius: 24px; border: 2px solid var(--ciel); overflow: hidden; background: #e8e6e1; position: relative; z-index: 0; }
+  #plan { height: 300px; border-radius: 24px; border: 2px solid var(--ciel); overflow: hidden; background: #e8e6e1; position: relative; z-index: 0; }
   #plan > a { display: block; height: 100%; }
   #plan img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .leaflet-container a { color: #0b5a9e; }
-  .credit-carte { margin: .5rem 0 0; font-size: .85rem; text-align: right; }
-  @media (max-width: 760px) { #plan { height: 340px; } }
+  @media (max-width: 760px) { #plan { height: 260px; } }
 
   footer { border-top: 6px solid var(--jaune); background: var(--marine); color: #dbe5f3; padding: 2.2rem 0; font-size: 1rem; }
   footer .conteneur { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
@@ -341,7 +340,6 @@
           55 rue Jean Corringer<br>
           91270 Vigneux-sur-Seine
         </address>
-        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=55+rue+Jean+Corringer+91270+Vigneux-sur-Seine" target="_blank" rel="noopener">Voir l’itinéraire sur la carte</a></p>
       </div>
       <div>
         <h2>Nous contacter</h2>
@@ -354,7 +352,6 @@
             <img src="img/carte-ptit-fort.jpg" alt="Plan du quartier : la micro-crèche Le P’tit Fort se trouve au 55 rue Jean Corringer, à Vigneux-sur-Seine, près de la place Marx Dormoy et du lac du Château Fraye" width="1000" height="520" loading="lazy">
           </a>
         </div>
-        <p class="credit-carte"><a href="https://www.google.com/maps/search/?api=1&amp;query=55+rue+Jean+Corringer+91270+Vigneux-sur-Seine" target="_blank" rel="noopener">Itinéraire avec Google Maps</a></p>
       </div>
     </div>
   </section>
@@ -370,7 +367,7 @@
       <summary>Mentions légales</summary>
       <p><strong>Éditeur :</strong> Le P’tit Fort, SASU, SIREN 911 772 143, 55 rue Jean Corringer, 91270 Vigneux-sur-Seine. Directrice de la publication : Anne-Sophie Maurice. Contact : contact@leptitfort.fr.</p>
       <p><strong>Hébergement :</strong> GitHub, Inc., San Francisco (États-Unis).</p>
-      <p><strong>Données personnelles :</strong> ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. La carte de la section « Nous trouver » est interactive : elle charge des fonds de carte depuis les serveurs d’OpenStreetMap (OpenStreetMap Foundation), qui reçoivent à cette occasion l’adresse IP du visiteur, sans dépôt de cookie. Le lien d’itinéraire ouvre Google Maps dans un nouvel onglet. Le bouton « Demande de place » ouvre le formulaire de la plateforme Kidola dans un nouvel onglet : les informations saisies sont traitées par Kidola, et non par ce site.</p>
+      <p><strong>Données personnelles :</strong> ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. La carte de la section « Nous trouver » est interactive : elle charge des fonds de carte depuis les serveurs d’OpenStreetMap (OpenStreetMap Foundation), qui reçoivent à cette occasion l’adresse IP du visiteur, sans dépôt de cookie. Le bouton « Demande de place » ouvre le formulaire de la plateforme Kidola dans un nouvel onglet : les informations saisies sont traitées par Kidola, et non par ce site.</p>
     </details>
     <a href="reglement-de-fonctionnement.pdf" target="_blank" rel="noopener">Règlement de fonctionnement</a>
     <a href="projet-etablissement.pdf" target="_blank" rel="noopener">Projet d’établissement</a>
