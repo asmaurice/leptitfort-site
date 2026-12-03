@@ -132,6 +132,8 @@
   /* Contact */
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .contact address { font-style: normal; }
+  .carte { grid-column: 1 / -1; }
+  .carte iframe { display: block; width: 100%; height: 380px; border: 0; border-radius: 24px; border: 2px solid var(--ciel); }
 
   footer { border-top: 6px solid var(--jaune); background: var(--marine); color: #dbe5f3; padding: 2.2rem 0; font-size: 1rem; }
   footer .conteneur { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
@@ -178,7 +180,7 @@
 <header class="haut">
   <div class="conteneur">
     <a class="marque" href="#accueil" aria-label="Le P’tit Fort, micro-crèche – retour en haut">
-      <img src="img/logo-rond-bleu-200.png" alt="Le P’tit Fort, micro-crèche" width="196" height="200">
+      <img src="img/logo-rond-noel-200.png" alt="Le P’tit Fort, micro-crèche" width="200" height="200">
     </a>
     <p class="lieu">Micro-crèche<br>à Vigneux-sur-Seine</p>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
@@ -340,6 +342,9 @@
         <p>Téléphone : <a href="tel:+33760216959">07 60 21 69 59</a><br>
         E-mail : <a href="mailto:contact@leptitfort.fr">contact@leptitfort.fr</a></p>
       </div>
+      <div class="carte">
+        <iframe title="Carte Google Maps : Micro-crèche Le P’tit Fort, 55 rue Jean Corringer, Vigneux-sur-Seine" src="https://www.google.com/maps?q=55+rue+Jean+Corringer+91270+Vigneux-sur-Seine&amp;hl=fr&amp;z=16&amp;output=embed" width="600" height="380" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
     </div>
   </section>
 </main>
@@ -354,7 +359,7 @@
       <summary>Mentions légales</summary>
       <p><strong>Éditeur :</strong> Le P’tit Fort, SASU, SIREN 911 772 143, 55 rue Jean Corringer, 91270 Vigneux-sur-Seine. Directrice de la publication : Anne-Sophie Maurice. Contact : contact@leptitfort.fr.</p>
       <p><strong>Hébergement :</strong> GitHub, Inc., San Francisco (États-Unis).</p>
-      <p><strong>Données personnelles :</strong> ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. Le bouton « Demande de place » ouvre le formulaire de la plateforme Kidola dans un nouvel onglet : les informations saisies sont traitées par Kidola, et non par ce site.</p>
+      <p><strong>Données personnelles :</strong> ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. La carte de la section « Nous trouver » est fournie par Google Maps (Google Ireland Limited), qui peut déposer des cookies lors de son affichage. Le bouton « Demande de place » ouvre le formulaire de la plateforme Kidola dans un nouvel onglet : les informations saisies sont traitées par Kidola, et non par ce site.</p>
     </details>
     <a href="reglement-de-fonctionnement.pdf" target="_blank" rel="noopener">Règlement de fonctionnement</a>
     <a href="projet-etablissement.pdf" target="_blank" rel="noopener">Projet d’établissement</a>
