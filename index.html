@@ -133,7 +133,12 @@
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .contact address { font-style: normal; }
   .carte { grid-column: 1 / -1; }
-  .carte iframe { display: block; width: 100%; height: 380px; border: 0; border-radius: 24px; border: 2px solid var(--ciel); }
+  #plan { height: 420px; border-radius: 24px; border: 2px solid var(--ciel); overflow: hidden; background: #e8e6e1; position: relative; z-index: 0; }
+  #plan > a { display: block; height: 100%; }
+  #plan img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .leaflet-container a { color: #0b5a9e; }
+  .credit-carte { margin: .5rem 0 0; font-size: .85rem; text-align: right; }
+  @media (max-width: 760px) { #plan { height: 340px; } }
 
   footer { border-top: 6px solid var(--jaune); background: var(--marine); color: #dbe5f3; padding: 2.2rem 0; font-size: 1rem; }
   footer .conteneur { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
@@ -174,6 +179,7 @@
     html { scroll-padding-top: 5rem; }
   }
 </style>
+<link rel="stylesheet" href="leaflet/leaflet.css">
 </head>
 <body>
 
@@ -343,7 +349,12 @@
         E-mail : <a href="mailto:contact@leptitfort.fr">contact@leptitfort.fr</a></p>
       </div>
       <div class="carte">
-        <iframe title="Carte Google Maps : Micro-crèche Le P’tit Fort, 55 rue Jean Corringer, Vigneux-sur-Seine" src="https://www.google.com/maps?q=55+rue+Jean+Corringer+91270+Vigneux-sur-Seine&amp;hl=fr&amp;z=16&amp;output=embed" width="600" height="380" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div id="plan" role="region" aria-label="Plan interactif : micro-crèche Le P’tit Fort, 55 rue Jean Corringer, Vigneux-sur-Seine">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=55+rue+Jean+Corringer+91270+Vigneux-sur-Seine" target="_blank" rel="noopener" aria-label="Ouvrir l’itinéraire vers la micro-crèche Le P’tit Fort dans Google Maps">
+            <img src="img/carte-ptit-fort.jpg" alt="Plan du quartier : la micro-crèche Le P’tit Fort se trouve au 55 rue Jean Corringer, à Vigneux-sur-Seine, près de la place Marx Dormoy et du lac du Château Fraye" width="1000" height="520" loading="lazy">
+          </a>
+        </div>
+        <p class="credit-carte"><a href="https://www.google.com/maps/search/?api=1&amp;query=55+rue+Jean+Corringer+91270+Vigneux-sur-Seine" target="_blank" rel="noopener">Itinéraire avec Google Maps</a></p>
       </div>
     </div>
   </section>
@@ -359,7 +370,7 @@
       <summary>Mentions légales</summary>
       <p><strong>Éditeur :</strong> Le P’tit Fort, SASU, SIREN 911 772 143, 55 rue Jean Corringer, 91270 Vigneux-sur-Seine. Directrice de la publication : Anne-Sophie Maurice. Contact : contact@leptitfort.fr.</p>
       <p><strong>Hébergement :</strong> GitHub, Inc., San Francisco (États-Unis).</p>
-      <p><strong>Données personnelles :</strong> ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. La carte de la section « Nous trouver » est fournie par Google Maps (Google Ireland Limited), qui peut déposer des cookies lors de son affichage. Le bouton « Demande de place » ouvre le formulaire de la plateforme Kidola dans un nouvel onglet : les informations saisies sont traitées par Kidola, et non par ce site.</p>
+      <p><strong>Données personnelles :</strong> ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. La carte de la section « Nous trouver » est interactive : elle charge des fonds de carte depuis les serveurs d’OpenStreetMap (OpenStreetMap Foundation), qui reçoivent à cette occasion l’adresse IP du visiteur, sans dépôt de cookie. Le lien d’itinéraire ouvre Google Maps dans un nouvel onglet. Le bouton « Demande de place » ouvre le formulaire de la plateforme Kidola dans un nouvel onglet : les informations saisies sont traitées par Kidola, et non par ce site.</p>
     </details>
     <a href="reglement-de-fonctionnement.pdf" target="_blank" rel="noopener">Règlement de fonctionnement</a>
     <a href="projet-etablissement.pdf" target="_blank" rel="noopener">Projet d’établissement</a>
@@ -368,6 +379,25 @@
   </div>
 </footer>
 
+<script src="leaflet/leaflet.js"></script>
+<script>
+  (function () {
+    var el = document.getElementById("plan");
+    if (!el || !window.L) return;
+    var pos = [48.708523, 2.431325];
+    el.innerHTML = "";
+    var mobile = L.Browser.mobile;
+    var carte = L.map(el, { center: pos, zoom: 17, scrollWheelZoom: false, dragging: !mobile, tap: false, attributionControl: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(carte);
+    L.control.attribution({ prefix: false }).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>').addTo(carte);
+    var icone = L.icon({ iconUrl: "img/repere-ptit-fort.png", iconSize: [72, 88], iconAnchor: [36, 86], popupAnchor: [0, -80] });
+    L.marker(pos, { icon: icone, title: "Micro-crèche Le P’tit Fort", alt: "Micro-crèche Le P’tit Fort" })
+      .bindPopup("<strong>Micro-crèche Le P’tit Fort</strong><br>55 rue Jean Corringer<br>91270 Vigneux-sur-Seine")
+      .addTo(carte);
+    carte.on("click focus", function () { carte.scrollWheelZoom.enable(); });
+    carte.on("blur mouseout", function () { carte.scrollWheelZoom.disable(); });
+  })();
+</script>
 <script>
   document.documentElement.classList.add("js");
   (function () {
