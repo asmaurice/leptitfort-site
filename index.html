@@ -138,7 +138,9 @@
   footer .chateau { width: 56px; }
   footer p { margin: 0; }
   footer a { color: #fff; }
-  footer details { margin-top: .9rem; }
+  .pied-liens { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: .9rem; align-items: flex-start; }
+  .pied-liens details[open] { flex-basis: 100%; }
+  footer details { margin-top: 0; }
   footer summary { cursor: pointer; }
   footer details p { max-width: 50em; margin-top: .6rem; }
 
@@ -274,10 +276,6 @@
         <li>Couches, repas et lait compris dans le tarif.</li>
         <li>Admission sans condition de résidence.</li>
       </ul>
-      <div class="documents">
-        <a class="bouton" href="reglement-de-fonctionnement.pdf" target="_blank" rel="noopener">Règlement de fonctionnement (PDF)</a>
-        <a class="bouton contour" href="projet-etablissement.pdf" target="_blank" rel="noopener">Projet d’établissement et protocoles (PDF)</a>
-      </div>
     </div>
   </section>
 
@@ -351,12 +349,16 @@
     <img class="chateau" src="img/chateau-blanc.png" alt="" width="691" height="737" loading="lazy">
     <div>
     <p>© 2026 Le P’tit Fort – Micro-crèche à Vigneux-sur-Seine</p>
+    <div class="pied-liens">
     <details>
       <summary>Mentions légales</summary>
       <p><strong>Éditeur :</strong> Le P’tit Fort, SASU, SIREN 911 772 143, 55 rue Jean Corringer, 91270 Vigneux-sur-Seine. Directrice de la publication : Anne-Sophie Maurice. Contact : contact@leptitfort.fr.</p>
       <p><strong>Hébergement :</strong> GitHub, Inc., San Francisco (États-Unis).</p>
       <p><strong>Données personnelles :</strong> ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. Le bouton « Demande de place » ouvre le formulaire de la plateforme Kidola dans un nouvel onglet : les informations saisies sont traitées par Kidola, et non par ce site.</p>
     </details>
+    <a href="reglement-de-fonctionnement.pdf" target="_blank" rel="noopener">Règlement de fonctionnement</a>
+    <a href="projet-etablissement.pdf" target="_blank" rel="noopener">Projet d’établissement</a>
+    </div>
     </div>
   </div>
 </footer>
